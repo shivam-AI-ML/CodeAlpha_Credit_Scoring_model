@@ -2,16 +2,12 @@ import streamlit as st
 import pandas as pd
 import joblib
 
-# ==================================
-# LOAD MODEL AND SCALER
-# ==================================
+
 
 model = joblib.load("model/credit_model.pkl")
 scaler = joblib.load("model/scaler.pkl")
 
-# ==================================
-# PAGE SETTINGS
-# ==================================
+
 
 st.set_page_config(
     page_title="Credit Scoring App",
@@ -19,9 +15,7 @@ st.set_page_config(
     layout="centered"
 )
 
-# ==================================
-# TITLE
-# ==================================
+
 
 st.title("💳 Credit Scoring Prediction System")
 
@@ -30,9 +24,7 @@ st.write(
     "default risk."
 )
 
-# ==================================
-# USER INPUTS
-# ==================================
+
 
 income = st.number_input(
     "Income",
@@ -71,9 +63,7 @@ credit_limit = st.number_input(
     value=10000
 )
 
-# ==================================
-# FEATURE ENGINEERING
-# ==================================
+
 
 dti_ratio = debt / income if income > 0 else 0
 
@@ -81,9 +71,7 @@ credit_utilization = (
     used_credit / credit_limit
 )
 
-# ==================================
-# PREDICTION BUTTON
-# ==================================
+
 
 if st.button("Predict"):
 
